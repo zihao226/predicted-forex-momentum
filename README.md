@@ -44,6 +44,14 @@ your own machine or server using `PREDICTED_API_URL` (defaults to `https://api.p
 Slow momentum tuned for MPPM(gamma = 10): moving-average crossover with a
 two-cycle confirmation before acting and a small max position per symbol,
 long-or-flat only (no leverage, so no liquidation). See `node/bot.mjs`.
+- Forex pairs move in tiny steps, so the trigger is a 0.0003 price move
+  instead of a percentage: smaller than the crypto desks, same idea.
+- The slow leg averages 12 closes and the fast leg 48 closes; a cross
+  only counts after it survives two full polling cycles in a row.
+- Each pair is capped at one tenth of equity, long or flat only, so a
+  single bad print cannot sink the week.
+- No orders run during the New Year closure or the daily 4:55-5:15 pm
+  New York pause; open positions simply carry over to the next open.
 
 ## Scoring summary
 

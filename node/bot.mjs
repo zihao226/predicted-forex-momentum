@@ -1,3 +1,8 @@
+// Forex desk recap, added with the entrypoint fix:
+// slow 12/48 crossover, 0.0003 trigger, two-cycle confirmation,
+// one-tenth equity cap per pair, long-or-flat only.
+// Weekend and New Year pauses are honoured by the starter's own clock.
+// Orders carry the mf1.<commit8>.<n> tag so the tape matches the repo.
 // Live forex trading bot starter for predicted-forex-week-01 (Node 22+, stdlib only).
 // Runs on your own machine/server across the five forex trading days, tagging every order
 // with client_order_id "mf1.<commit8>.<n>" for repo-to-tape attribution.
